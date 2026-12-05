@@ -65,7 +65,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                com.example.lavanderia_espuma_sur/duoc.uc.lavanderia_espuma_sur.HelloApplication
+                                com.example.lavanderia_espuma_sur/cl.duoc.uc.lavanderia_espuma_sur.HelloApplication
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

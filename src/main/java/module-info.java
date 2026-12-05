@@ -4,6 +4,6 @@ module com.example.lavanderia_espuma_sur {
 
     requires org.kordamp.bootstrapfx.core;
 
-    opens duoc.uc.lavanderia_espuma_sur to javafx.fxml;
-    exports duoc.uc.lavanderia_espuma_sur;
+    opens cl.duoc.uc.lavanderia_espuma_sur to javafx.fxml;
+    exports cl.duoc.uc.lavanderia_espuma_sur;
 }

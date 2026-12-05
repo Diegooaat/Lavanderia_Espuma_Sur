@@ -1,4 +1,4 @@
-package duoc.uc.lavanderia_espuma_sur;
+package cl.duoc.uc.lavanderia_espuma_sur;
 
 import javafx.application.Application;
 
