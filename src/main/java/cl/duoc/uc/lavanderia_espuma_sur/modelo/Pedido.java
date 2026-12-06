@@ -2,8 +2,6 @@ package cl.duoc.uc.lavanderia_espuma_sur.modelo;
 import cl.duoc.uc.lavanderia_espuma_sur.util.Validador;
 import java.time.LocalDate;
 
-
-
 //guardara todo lo que tienen en comun ropa , ropa de cama , y alfombra
 public abstract class  Pedido {
     private final String codigo ;
@@ -19,9 +17,9 @@ public abstract class  Pedido {
 
         //validamos antes de guardar: porque no puede existir un pedido invalido
         Validador.validarCodigo(codigo);
-        Validador.validarTexto(descripcion, "La descripcion", 3, 40);
+        String descLimpia = validarDescripcion(descripcion);
         Validador.validarFechaNoFutura(fechaIngreso);
-        Validador.validarRango(piezas, "La cantidad de piezas", 1, 50);
+        Validador.validarRango(piezas,1, 50,"La cantidad de piezas");
         if (estado == null) {
             throw new IllegalArgumentException("El estado es obligatorio");
         }
@@ -29,7 +27,8 @@ public abstract class  Pedido {
             throw new IllegalArgumentException("El pedido debe tener un cliente");
         }
         this.codigo = codigo;
-        this.descripcion = descripcion.trim();
+
+        this.descripcion = descLimpia;
         this.fechaIngreso = fechaIngreso;
         this.piezas = piezas;
         this.estado = estado;
@@ -37,9 +36,17 @@ public abstract class  Pedido {
 
     }
 
+    //validamos la descripcion que tiene que ser obligatoria de 3 a 40 caracteres y a la devuelve sin espacios que sobrem
+
+    private static String validarDescripcion(String descripcion){
+        String limpia = Validador.validarTexto(descripcion, "La descripcion");
+        Validador.validarRango(limpia.length(),3,40,"La descripcion");
+        return limpia;
+    }
+
     //Metodos abstractos
 
-    //cada subclase esta obligada a escribir su version (polomorfismo).
+    //cada subclase esta obligada a escribir su version (polimorfismo).
     public abstract int calcularPrecio();
 
     //nombre del tipo, para mostrar en la tabla y en el filtro
@@ -69,8 +76,7 @@ public abstract class  Pedido {
     }
 
     public void setDescripcion(String descripcion) {
-        Validar.validarTexto(descripcion, "La descripcion", 3 , 40);
-        this.descripcion = descripcion.trim();
+        this.descripcion = validarDescripcion(descripcion);
     }
 
     public LocalDate getFechaIngreso() {
@@ -82,7 +88,7 @@ public abstract class  Pedido {
     }
 
     public void setPiezas(int piezas) {
-        Validador.validarRango(piezas, "La cantidad de piezas", 1,50);
+        Validador.validarRango(piezas,1,50, "La cantidad de piezas");
         this.piezas = piezas;
     }
 
