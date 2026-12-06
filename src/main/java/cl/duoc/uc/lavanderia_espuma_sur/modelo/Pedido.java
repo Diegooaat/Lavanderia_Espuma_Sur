@@ -17,9 +17,9 @@ public abstract class  Pedido {
 
         //validamos antes de guardar: porque no puede existir un pedido invalido
         Validador.validarCodigo(codigo);
-        String descLimpia = validarDescripcion(descripcion);
+        Validador.validarDescripcion(descripcion);
         Validador.validarFechaNoFutura(fechaIngreso);
-        Validador.validarRango(piezas,1, 50,"La cantidad de piezas");
+        Validador.validarCantidadPiezas(piezas);
         if (estado == null) {
             throw new IllegalArgumentException("El estado es obligatorio");
         }
@@ -27,8 +27,7 @@ public abstract class  Pedido {
             throw new IllegalArgumentException("El pedido debe tener un cliente");
         }
         this.codigo = codigo;
-
-        this.descripcion = descLimpia;
+        this.descripcion = Validador.validarDescripcion(descripcion);
         this.fechaIngreso = fechaIngreso;
         this.piezas = piezas;
         this.estado = estado;
@@ -36,13 +35,6 @@ public abstract class  Pedido {
 
     }
 
-    //validamos la descripcion que tiene que ser obligatoria de 3 a 40 caracteres y a la devuelve sin espacios que sobrem
-
-    private static String validarDescripcion(String descripcion){
-        String limpia = Validador.validarTexto(descripcion, "La descripcion");
-        Validador.validarRango(limpia.length(),3,40,"La descripcion");
-        return limpia;
-    }
 
     //Metodos abstractos
 
@@ -76,19 +68,19 @@ public abstract class  Pedido {
     }
 
     public void setDescripcion(String descripcion) {
-        this.descripcion = validarDescripcion(descripcion);
-    }
-
-    public LocalDate getFechaIngreso() {
-        return fechaIngreso;
+        this.descripcion = Validador.validarDescripcion(descripcion);
     }
 
     public int getPiezas() {
         return piezas;
     }
 
+    public LocalDate getFechaIngreso() {
+        return fechaIngreso;
+    }
+
     public void setPiezas(int piezas) {
-        Validador.validarRango(piezas,1,50, "La cantidad de piezas");
+        Validador.validarCantidadPiezas(piezas);
         this.piezas = piezas;
     }
 
