@@ -9,7 +9,7 @@ public abstract class  Pedido {
     private EstadoPedido estado;
     private final Cliente cliente;                  //cada pedido pertenece a un cliente
 
-    //protected : solo lo podremos llamar las sublcases con super
+    //protected : solo podremos llamar las subclases con super
     protected Pedido(String codigo, String descripcion, LocalDate fechaIngreso,
                      int piezas, EstadoPedido estado, Cliente cliente) {
 
