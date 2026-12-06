@@ -1,16 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.duoc.uc.lavanderia_espuma_sur.HelloController">
+<VBox prefHeight="600.0" prefWidth="880.0" spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0"/>
     </padding>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+    <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Lavandería Espuma Sur"/>
+
+    <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+
+        <!-- Formulario -->
+        <VBox minWidth="340.0" prefWidth="340.0" spacing="10.0">
+            <Label style="-fx-font-weight: bold;" text="Datos generales"/>
+            <GridPane hgap="12.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="90.0" prefWidth="100.0"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="150.0"/>
+                </columnConstraints>
+                <Label text="Tipo" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Marca" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtMarca" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Año" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtAnio" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label text="Kilometraje" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="txtKilometraje" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            </GridPane>
+
+            <Separator/>
+
+            <Label text="Datos del auto"/>
+            <GridPane hgap="12.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="90.0" prefWidth="100.0"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="150.0"/>
+                </columnConstraints>
+                <Label text="Modelo" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtModelo" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            </GridPane>
+            <CheckBox fx:id="chkGarantiaFabrica" text="Garantía de fábrica vigente"/>
+            <CheckBox fx:id="chkGarantiaActiva" text="Garantía activa"/>
+
+            <Separator/>
+
+            <Label text="Datos del furgón"/>
+            <GridPane hgap="12.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="90.0" prefWidth="100.0"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="150.0"/>
+                </columnConstraints>
+                <Label text="Capacidad (ton)" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtCapacidad" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            </GridPane>
+
+            <Separator/>
+
+            <HBox spacing="10.0">
+                <Button fx:id="btnRegistrar" defaultButton="true" minWidth="130.0" text="Registrar"/>
+                <Button fx:id="btnCancelarEdicion" text="Cancelar edición"/>
+            </HBox>
+        </VBox>
+
+        <!-- Tabla -->
+        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <TableView fx:id="tablaVehiculos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" prefWidth="50.0" text="ID"/>
+                    <TableColumn fx:id="colTipo" prefWidth="90.0" text="Tipo"/>
+                    <TableColumn fx:id="colMarca" prefWidth="110.0" text="Marca"/>
+                    <TableColumn fx:id="colAnio" prefWidth="70.0" text="Año"/>
+                    <TableColumn fx:id="colKilometraje" prefWidth="110.0" text="Kilometraje"/>
+                </columns>
+                <placeholder>
+                    <Label text="Tabla sin contenido"/>
+                </placeholder>
+            </TableView>
+            <HBox spacing="8.0">
+                <Button fx:id="btnEditar" text="Editar"/>
+                <Button fx:id="btnEliminar" text="Eliminar"/>
+            </HBox>
+        </VBox>
+    </HBox>
 </VBox>
