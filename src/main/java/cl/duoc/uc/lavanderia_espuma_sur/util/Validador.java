@@ -108,4 +108,14 @@ public final class Validador {
             throw new IllegalArgumentException(campo + ": el valor debe estar entre " + minimo + " y " + maximo);
         }
     }
+
+    public static String validarOpcion(String opcion, String campo, String... permitidas) {
+        String limpio = validarTexto(opcion, campo);
+        for (String p : permitidas) {
+            if (p.equalsIgnoreCase(limpio)) {
+                return p;
+            }
+        }
+        throw new IllegalArgumentException(campo + ": debe ser una de estas opciones: " + String.join(", ", permitidas));
+    }
 }
