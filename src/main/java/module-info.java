@@ -1,4 +1,9 @@
 module com.example.lavanderia_espuma_sur {
+    requires java.sql;
+    requires mysql.connector.java;
+
+    opens cl.duoc.uc.lavanderia_espuma_sur.modelo to javafx.base;
+
     requires javafx.controls;
     requires javafx.fxml;
 
@@ -6,4 +11,6 @@ module com.example.lavanderia_espuma_sur {
 
     opens cl.duoc.uc.lavanderia_espuma_sur to javafx.fxml;
     exports cl.duoc.uc.lavanderia_espuma_sur;
+    exports cl.duoc.uc.lavanderia_espuma_sur.modelo;
+    exports cl.duoc.uc.lavanderia_espuma_sur.dao;
 }
