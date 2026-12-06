@@ -18,5 +18,25 @@
         <Label text="Buscar:"/>
         <TextField fx:id="txtBuscar" prefWidth="300.0" promptText="Código, nombre o RUT del cliente"/>
         <Label text="Tipo:"/>
-        <ComboBox fx:id="cmbFiltroTipo" prefWidth="160.0"/>
+        <ComboBox fx:id="cmbTipo" prefWidth="160.0"/>
     </HBox>
+    <TableView fx:id="tablaPedidos" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" prefWidth="110.0" text="Código"/>
+            <TableColumn fx:id="colTipo" prefWidth="130.0" text="Tipo"/>
+            <TableColumn fx:id="colCliente" prefWidth="280.0" text="Cliente"/>
+            <TableColumn fx:id="colEstado" prefWidth="130.0" text="Estado"/>
+            <TableColumn fx:id="colValor" prefWidth="130.0" text="Valor"/>
+        </columns>
+        <placeholder>
+            <Label text="No hay pedidos para mostrar"/>
+        </placeholder>
+    </TableView>
+
+    <HBox spacing="10.0">
+        <Button onAction="#onNuevo" text="Nuevo pedido"/>
+        <Button onAction="#onEditar" text="Editar"/>
+        <Button onAction="#onAvanzar" text="Avanzar estado"/>
+        <Button onAction="#onEliminar" styleClass="boton-peligro" text="Eliminar"/>
+    </HBox>
+</VBox>
