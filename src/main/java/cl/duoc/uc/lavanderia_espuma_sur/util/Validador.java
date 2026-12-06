@@ -2,13 +2,11 @@ package cl.duoc.uc.lavanderia_espuma_sur.util;
 
 import java.time.LocalDate;
 
-// Validaciones del proyecto. Si un dato es incorrecto se lanza IllegalArgumentException
 public final class Validador {
 
     private Validador() {
     }
 
-    // Acepta 12.345.678-5 o 12345678-5 y devuelve el RUT sin puntos
     public static String validarRut(String rut) {
         String limpio = validarTexto(rut, "El RUT").replace(".", "").toUpperCase();
         if (!limpio.matches("\\d{7,8}-[\\dK]")) {
@@ -21,7 +19,6 @@ public final class Validador {
         return limpio;
     }
 
-    // Cálculo del dígito verificador (módulo 11)
     private static char calcularDigitoVerificador(String numero) {
         int suma = 0;
         int multiplicador = 2;
