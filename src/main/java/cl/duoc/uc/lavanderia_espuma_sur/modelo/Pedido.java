@@ -1,4 +1,8 @@
 package cl.duoc.uc.lavanderia_espuma_sur.modelo;
+import cl.duoc.uc.lavanderia_espuma_sur.util.Validador;
+import java.time.LocalDate;
+
+
 
 //guardara todo lo que tienen en comun ropa , ropa de cama , y alfombra
 public abstract class  Pedido {
