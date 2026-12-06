@@ -3,7 +3,6 @@ package cl.duoc.uc.lavanderia_espuma_sur.modelo;
 
 import cl.duoc.uc.lavanderia_espuma_sur.util.Validador;
 
-import javax.print.DocFlavor;
 import java.time.LocalDate;
 
 public class Ropa extends  Pedido {
@@ -27,12 +26,42 @@ public class Ropa extends  Pedido {
 
         //aqui validamos los datos propios de la ropa
 
-        Validador.validarRango(pesoKilos, "El peso", 1, 30);
+        Validador.validarPesoKilos(pesoKilos);
         Validador.validarOpcion(tipoLavado ,"El tipo de lavado", TIPOS_LAVADO);
         this.pesoKilos = pesoKilos;
         this.tipoLavado = tipoLavado;
     }
+    @Override
+    public int calcularPrecio(){
+        int precio = pesoKilos * PRECIO_POR_KILO; // $2500 POR KILO
+        if (tipoLavado.equals("En seco")){
+            precio += RECARGO_EN_SECO;              //mas $3000 si es en seco
+        }
+        return precio;
+    }
 
+    @Override
+    public String getTipo(){
+        return "Ropa";
+    }
 
+    public int getPesoKilos(){
+        return pesoKilos;
+    }
+
+    public void setPesoKilos(int pesoKilos){
+        Validador.validarPesoKilos(pesoKilos);
+        this.pesoKilos= pesoKilos;
+    }
+
+    public String getTipoLavado(){
+        return  tipoLavado;
+
+    }
+
+    public void setTiposLavado(String tipoLavado){
+        Validador.validarOpcion(tipoLavado,"El tipo de lavado" , TIPOS_LAVADO);
+        this.tipoLavado = tipoLavado;
+    }
 
 }
