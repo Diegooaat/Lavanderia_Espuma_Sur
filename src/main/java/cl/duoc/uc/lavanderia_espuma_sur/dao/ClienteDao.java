@@ -35,6 +35,7 @@ public class ClienteDao implements IClienteDao {
 
         try (Connection con = Conexion.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setString(1, rut);
             try (ResultSet rs = ps.executeQuery()) { //executeQuery para SELECT
                 if (rs.next()) {                      //next() pasa a la primera fila, si hay
