@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public final class Validador {
 
-    private Validador() {
+    public Validador() {
     }
 
     public static String validarRut(String rut) {
@@ -19,7 +19,7 @@ public final class Validador {
         return limpio;
     }
 
-    private static char calcularDigitoVerificador(String numero) {
+    public static char calcularDigitoVerificador(String numero) {
         int suma = 0;
         int multiplicador = 2;
         for (int i = numero.length() - 1; i >= 0; i--) {
@@ -53,7 +53,7 @@ public final class Validador {
     }
 
     // Identificador único (C5): LV-0001
-    public static String validarCodigoPedido(String codigo) {
+    public static String validarCodigo(String codigo) {
         String limpio = validarTexto(codigo, "El código");
         if (!limpio.matches("LV-\\d{4}")) {
             throw new IllegalArgumentException("El código debe tener el formato LV-0001");
@@ -69,7 +69,7 @@ public final class Validador {
         return limpio;
     }
 
-    public static LocalDate validarFechaIngreso(LocalDate fecha) {
+    public static LocalDate validarFechaNoFutura(LocalDate fecha) {
         if (fecha == null || fecha.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de ingreso es obligatoria y no puede ser futura");
         }
@@ -96,14 +96,14 @@ public final class Validador {
         return metros;
     }
 
-    private static String validarTexto(String texto, String campo) {
+    public static String validarTexto(String texto, String campo) {
         if (texto == null || texto.trim().isEmpty()) {
             throw new IllegalArgumentException(campo + ": dato obligatorio");
         }
         return texto.trim();
     }
 
-    private static void validarRango(double valor, int minimo, int maximo, String campo) {
+    public static void validarRango(double valor, int minimo, int maximo, String campo) {
         if (!(valor >= minimo && valor <= maximo)) {
             throw new IllegalArgumentException(campo + ": el valor debe estar entre " + minimo + " y " + maximo);
         }
