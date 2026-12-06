@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.uc.lavanderia_espuma_sur.controller.PrincipalController">
+    <padding>
+        <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
+    </padding>
+
+    <Label styleClass="titulo" text="Lavandería Espuma Sur"/>
+
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="Buscar:"/>
+        <TextField fx:id="txtBuscar" prefWidth="300.0" promptText="Código, nombre o RUT del cliente"/>
+        <Label text="Tipo:"/>
+        <ComboBox fx:id="cmbFiltroTipo" prefWidth="160.0"/>
+    </HBox>
