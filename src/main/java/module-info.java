@@ -3,6 +3,7 @@ module com.example.lavanderia_espuma_sur {
     requires mysql.connector.java;
 
     opens cl.duoc.uc.lavanderia_espuma_sur.modelo to javafx.base;
+    opens cl.duoc.uc.lavanderia_espuma_sur.controller to javafx.fxml;
 
     requires javafx.controls;
     requires javafx.fxml;
