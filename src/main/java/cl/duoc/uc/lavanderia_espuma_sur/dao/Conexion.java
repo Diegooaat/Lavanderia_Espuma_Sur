@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class Conexion {
 
     // conectandonos al servidor
-    private static final String URL ="jdbc:mysql://localhost:3306/lavanderia";
+    private static final String URL ="jdbc:mysql://localhost:3306/lavanderia_espuma_sur";
     private static final String USUARIO ="root";
     private static final String CLAVE = "1234";
 
@@ -16,5 +16,15 @@ public class Conexion {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
 
+    public static void main (String [] args){
+
+        try (Connection con = getConnection()){
+            System.out.println("Conexion exitosa a " + con.getCatalog());
+        } catch (SQLException e) {
+            System.out.println("No se pudo conectar" + e.getMessage());
+        }
+    }
 
 }
+
+

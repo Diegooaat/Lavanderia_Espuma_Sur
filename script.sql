@@ -1,5 +1,5 @@
 CREATE DATABASE IF NOT EXISTS lavanderia_espuma_sur
-    CHARACTER SET utf8mb4;
+    CHARACTER SET utf8;
 
 USE lavanderia_espuma_sur;
 
@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS cliente (
 -- Una sola tabla para los tres tipos de pedido.
 -- Las columnas propias de otros tipos quedan en NULL.
 CREATE TABLE IF NOT EXISTS pedido (
-                                      codigo           CHAR(7)     PRIMARY KEY,
+    codigo           CHAR(7)     PRIMARY KEY,
     rut_cliente      VARCHAR(10) NOT NULL,
     tipo             ENUM('ROPA', 'ROPA_DE_CAMA', 'ALFOMBRA') NOT NULL,
     descripcion      VARCHAR(40) NOT NULL,
