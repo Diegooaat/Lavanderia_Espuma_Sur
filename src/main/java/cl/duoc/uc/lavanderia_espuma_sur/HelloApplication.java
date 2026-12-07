@@ -14,6 +14,8 @@
             Scene scene = new Scene(fxmlLoader.load(), 880, 600);
             stage.setTitle("Lavanderia Espuma sur");
             stage.setScene(scene);
+            scene.getStylesheets().add(HelloApplication.class.getResource("estilos.css").toExternalForm());
             stage.show();
+
         }
     }

@@ -36,6 +36,8 @@ public class PrincipalController {
     @FXML private TableColumn<Pedido, String> colCliente;
     @FXML private TableColumn<Pedido, String> colEstado;
     @FXML private TableColumn<Pedido, String> colValor;
+    @FXML private TableColumn<Pedido, String> colDescripcion;
+    @FXML private TableColumn<Pedido, String> colPiezas;
 
     //  formulario
     @FXML private Label lblFormulario;
@@ -60,6 +62,8 @@ public class PrincipalController {
         //cada columna dice que texto mostrar de cada pedido (setCellValueFactory)
         colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
         colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
+        colDescripcion.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDescripcion()));
+        colPiezas.setCellValueFactory(c -> new SimpleStringProperty(String.valueOf(c.getValue().getPiezas())));
         colCliente.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue().getCliente().getNombreCompleto() + " (" + c.getValue().getRutCliente() + ")"));
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado().toString()));

@@ -17,3 +17,8 @@ Iniciar MySQL Query Browser
 Ejecutar script.sql para crear la base de datos y las tablas.
 Revisar usuario y clave en dao/Conexion.java.
 Abrir el proyecto en IntelliJ y ejecutar la clase Launcher.
+
+Autor
+Jhustin Paredes
+
+Diego vergara

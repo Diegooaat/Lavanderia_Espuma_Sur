@@ -26,4 +26,5 @@ public interface IPedidoDao  {           //sera el contrato del dao de pedidos c
     // cuenta los pedidos de un cliente
     int contarPorCliente(String rut) throws SQLException;
 
+
 }

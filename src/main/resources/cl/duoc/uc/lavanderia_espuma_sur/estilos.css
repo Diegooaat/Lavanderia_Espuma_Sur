@@ -1,0 +1,16 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-background-color: #eaf6ff;
+}
+.button {
+    -fx-background-color: #1e88e5;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #1565c0; }
+.button:disabled { -fx-opacity: 0.5; }
+.table-view .column-header-background { -fx-background-color: #bbdefb; }
+.table-row-cell:selected { -fx-background-color: #64b5f6; }
+.table-row-cell:selected .text-cell { -fx-text-fill: white; }
